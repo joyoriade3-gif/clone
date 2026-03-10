@@ -1,33 +1,72 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import LandingPage from "./pages/LandingPage";
-import AdminLogin from "./pages/AdminLogin";
-import StudentLogin from "./pages/StudentLogin";
-import PublicDashboard from "./pages/PublicDashboard";
 import React from 'react';
-import AdminDashbord from "./pages/AdminDashbord";
-import FullStackProgramTrack from "./pages/FullStackProgramTrack";
-import StudentDasboard from "./pages/StudentDasboard";
-import DigitalLiteracyProgramTrack from "./pages/DigitalLiteracyProgramTrack";
+import {Routes, Route} from 'react-router-dom';
+import LandingPage from './pages/LandingPage';
+import Dashboard from "./pages/Dashboard";
 
+import { DatabaseProvider } from "./context/DatabaseContext";
 
+import AdminLayout from "./components/layout/AdminLayout";
+import PublicLayout from "./components/layout/PublicLayout";
+import StudentLayout from "./components/layout/StudentLayout";
+
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminCourseDatabase from "./pages/admin/AdminCourseDatabase";
+import AdminStudentProfile from "./pages/admin/AdminStudentProfile";
+
+import StudentLogin from "./pages/student/StudentLogin";
+import StudentDashboard from "./pages/student/StudentDashboard";
+
+import PublicBrochure from "./pages/public/PublicBrochure";
+import PublicCohortList from "./pages/public/PublicCohortList";
+import PublicPortfolio from "./pages/public/PublicPortfolio";
 
 const App = () => {
   return (
-    <div>
-      <BrowserRouter>
+      <>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/AdminLogin" element={<AdminLogin />} />
-          <Route path="/StudentLogin" element={<StudentLogin />} />
-          <Route path="/PublicDashboard" element={<PublicDashboard />} />
-          <Route path="/next-section" element={<AdminDashbord />} /> 
-          <Route path="/students/frontend" element={<FullStackProgramTrack />} />
-          <Route path="/StudentDashboard" element={<StudentDasboard />} />
-          <Route path="/students/Digiral Marketing" element={<DigitalLiteracyProgramTrack />} />
+          <Route path='/' element={<LandingPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
-      </BrowserRouter>
-    </div>
-  );
-}
+        <DatabaseProvider>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route path="/public" element={<PublicBrochure />} />
+              <Route
+                path="/public/cohort/:courseKey"
+                element={<PublicCohortList />}
+              />
+              <Route
+                path="/public/student/:courseKey/:id"
+                element={<PublicPortfolio />}
+              />
+            </Route>
 
-export default App
+            <Route path="/student" element={<StudentLogin />} />
+            <Route element={<StudentLayout />}>
+              <Route
+                path="/student/:courseKey/:id"
+                element={<StudentDashboard />}
+              />
+            </Route>
+
+            <Route path="/admin" element={<AdminLogin />} />
+            <Route element={<AdminLayout />}>
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route
+                path="/admin/database/:courseKey"
+                element={<AdminCourseDatabase />}
+              />
+              <Route
+                path="/admin/student/:courseKey/:id"
+                element={<AdminStudentProfile />}
+              />
+            </Route>
+          </Routes>
+        </DatabaseProvider>
+      </>
+  );
+};
+
+export default App;
+

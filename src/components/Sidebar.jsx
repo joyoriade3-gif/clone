@@ -13,19 +13,18 @@ const Sidebar = () => {
     >
       {/* Top Section */}
       <div className="flex flex-col  mt-9 space-y-8">
-
         {/* Menu Icon */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="hover:text-blue-400 transition duration-300"
         >
-          <Menu className="hover:cursor-pointer" size={26}  />
+          <Menu className="hover:cursor-pointer" size={26} />
         </button>
 
         {/* Links */}
         <div className="mt-10 flex flex-col space-y-10">
           <Link
-            to="/AdminLogin"
+            to="/admin"
             className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
           >
             <LayoutDashboard size={22} />
@@ -33,7 +32,7 @@ const Sidebar = () => {
           </Link>
 
           <Link
-            to="/StudentLogin"
+            to="/student"
             className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
           >
             <Users size={22} />
@@ -41,7 +40,7 @@ const Sidebar = () => {
           </Link>
 
           <Link
-            to="/PublicDashboard"
+            to="/public"
             className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
           >
             <Globe size={22} />
@@ -55,12 +54,11 @@ const Sidebar = () => {
         {isOpen && (
           <div className="border-t border-gray-700 pt-4 text-center">
             © {new Date().getFullYear()} Appclick
-          </div>
+          </div> 
         )}
       </div>
     </div>
   );
-}
+};
 
-
-export default Sidebar
+export default Sidebar;
